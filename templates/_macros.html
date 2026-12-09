@@ -1,0 +1,27 @@
+{% macro badge(status, small=false) %}
+{% set s = STATUS[status] %}
+<span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full {{ s[2] }}">
+  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">{{ s[1] }}</span>
+  <span class="font-label text-label-sm whitespace-nowrap">{{ s[0] }}</span>
+</span>
+{% endmacro %}
+
+{% macro rule_chip(rid, delta=None) %}
+{% set d = RULE_DOC.get(rid) %}
+<span title="{{ d.ten if d else rid }}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-label text-label-sm tabular-nums
+  {{ 'bg-navy text-on-navy' if d and d.kind == 'hard' else 'bg-teal-container text-on-teal-container' }}">
+  {{ rid }}{% if delta is not none %} {{ '%+d'|format(delta) if delta else '' }}{% endif %}
+</span>
+{% endmacro %}
+
+{% macro reasons(list) %}
+<ul class="flex flex-col gap-1">
+  {% for r in list if r.rule not in ('R04',) %}
+  <li class="flex items-start gap-2 text-body-sm text-on-surface">
+    {{ rule_chip(r.rule, r.delta) }}<span>{{ r.text }}</span>
+  </li>
+  {% else %}<li class="text-body-sm text-text-secondary">Chưa có luật nào tác động.</li>{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro card_open(cls='') %}<div class="bg-surface border border-outline rounded-md shadow-sm {{ cls }}">{% endmacro %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, rule_chip, reasons with context %}
+{% block title %}Danh mục học phần{% endblock %}
+{% block content %}
+<div><h2 class="font-headline text-headline-lg text-navy">Danh mục học phần</h2>
+  <p class="text-body-md text-text-secondary">Toàn bộ {{ a.courses|length }} học phần trong CTĐT Trí tuệ nhân tạo khóa 2024, kèm trạng thái theo hồ sơ <b>{{ sv.ten }}</b>.</p></div>
+<div id="cat" class="flex flex-col gap-gutter-md">
+  <div class="bg-surface border border-outline rounded-md shadow-sm p-gutter-md flex flex-wrap items-center gap-gutter-md">
+    <div class="relative flex-1 min-w-[220px]"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">search</span>
+      <input id="cq" type="search" placeholder="Tìm mã hoặc tên học phần" class="w-full pl-10 rounded border-outline text-body-md"></div>
+    <select id="cg" class="rounded border-outline text-body-md max-w-[260px]"><option value="">Tất cả nhóm kiến thức</option>{% for g in groups %}<option>{{ g }}</option>{% endfor %}</select>
+    <select id="ch" class="rounded border-outline text-body-md"><option value="">Mọi học kỳ gợi ý</option>{% for i in range(1, 10) %}<option value="{{ i }}">HK{{ i }}</option>{% endfor %}</select>
+    <select id="cs" class="rounded border-outline text-body-md"><option value="">Mọi trạng thái</option>{% for k, s in STATUS.items() %}<option value="{{ k }}">{{ s[0] }}</option>{% endfor %}</select>
+    <span id="cc" class="text-body-sm text-text-secondary tabular-nums"></span>
+  </div>
+  <div class="bg-surface border border-outline rounded-md shadow-sm overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-surface-subtle border-b border-outline sticky top-0"><tr class="font-label text-label-md text-text-secondary">
+        <th class="pl-gutter-md py-gutter-sm">Mã HP</th><th class="px-gutter-sm py-gutter-sm">Tên học phần</th><th class="px-gutter-sm py-gutter-sm text-right">TC</th>
+        <th class="px-gutter-sm py-gutter-sm">Nhóm kiến thức</th><th class="px-gutter-sm py-gutter-sm">Loại</th><th class="px-gutter-sm py-gutter-sm text-right">HK</th>
+        <th class="px-gutter-sm py-gutter-sm">Học trước / nên học trước</th><th class="pl-gutter-sm pr-gutter-md py-gutter-sm">Trạng thái</th></tr></thead>
+      <tbody class="divide-y divide-outline">
+      {% for c in a.courses %}
+        <tr data-row data-q="{{ c.id }} {{ c.ten }}" data-g="{{ c.nhom }}" data-h="{{ c.hk or '' }}" data-s="{{ c.status }}" class="hover:bg-surface-subtle transition-colors duration-state-change {{ 'opacity-60' if c.status in ('ngoai','dat') }}">
+          <td class="pl-gutter-md py-gutter-sm font-label text-label-lg text-navy tabular-nums">{{ c.id }}</td>
+          <td class="px-gutter-sm py-gutter-sm text-body-md">{{ c.ten }}</td>
+          <td class="px-gutter-sm py-gutter-sm text-right tabular-nums">{{ '%g'|format(c.tc) }}</td>
+          <td class="px-gutter-sm py-gutter-sm text-body-sm text-text-secondary">{{ c.nhom }}</td>
+          <td class="px-gutter-sm py-gutter-sm text-body-sm">{{ c.loai }}</td>
+          <td class="px-gutter-sm py-gutter-sm text-right tabular-nums">{{ c.hk or '—' }}</td>
+          <td class="px-gutter-sm py-gutter-sm text-body-sm">
+            {% for p in c.hoc_truoc %}<span class="inline-block mr-1 px-1.5 rounded bg-navy text-on-navy text-label-sm" title="Luật cứng: {{ names.get(p, p) }}">{{ p }}</span>{% endfor %}
+            {% for p in c.nen_truoc %}<span class="inline-block mr-1 px-1.5 rounded bg-teal-container text-on-teal-container text-label-sm" title="Khuyến nghị: {{ names.get(p, p) }}">{{ p }}</span>{% endfor %}
+            {% if not c.hoc_truoc and not c.nen_truoc %}<span class="text-text-secondary">—</span>{% endif %}</td>
+          <td class="pl-gutter-sm pr-gutter-md py-gutter-sm">{{ badge(c.status) }}</td>
+        </tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-body-sm text-text-secondary flex items-center gap-3"><span class="px-1.5 rounded bg-navy text-on-navy text-label-sm">Mã</span>môn học trước/tiên quyết (luật cứng CTĐT)
+    <span class="px-1.5 rounded bg-teal-container text-on-teal-container text-label-sm">Mã</span>môn nên học trước (khuyến nghị của nhóm)</p>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+(function(){
+  var root=document.getElementById('cat');
+  function run(){ document.getElementById('cc').textContent = applyFilters(root,{q:cq.value,g:cg.value,h:ch.value,s:cs.value})+' / {{ a.courses|length }} học phần'; }
+  ['cq','cg','ch','cs'].forEach(function(i){document.getElementById(i).addEventListener('input',run);});
+  run();
+})();
+</script>{% endblock %}

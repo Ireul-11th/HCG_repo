@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, rule_chip, reasons with context %}
+{% block title %}Giải thích suy diễn{% endblock %}
+{% block content %}
+<section class="bg-surface border border-outline rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+    <h2 class="font-headline text-headline-md text-navy">Chuỗi suy diễn 5 giai đoạn</h2>
+    <button id="allst" type="button" class="font-label text-label-lg text-primary hover:underline">Hiện tất cả 5 giai đoạn</button>
+  </div>
+  <ol class="grid grid-cols-1 md:grid-cols-5 gap-gutter-sm">
+    {% for n, (nm, ids) in STAGES.items() %}
+    <li><button type="button" data-stage="{{ n }}" aria-pressed="false" class="stage-btn w-full text-left rounded border border-outline p-gutter-sm transition-colors duration-state-change hover:border-primary">
+      <span class="block font-label text-label-md tabular-nums">({{ n }}) {{ ids }}</span><span class="block text-body-sm">{{ nm }}</span></button></li>{% endfor %}
+  </ol>
+  <div class="flex flex-wrap gap-gutter-sm items-center">
+    {% for k, t in [('all','Tất cả luật ('~RULE_DOC|length~')'),('fired','Chỉ luật đã kích hoạt'),('hard','Luật cứng – CTĐT/quy chế'),('soft','Luật mềm – gợi ý')] %}
+    <button type="button" data-tab="{{ k }}" class="tab px-3 py-1 rounded-full border border-outline font-label text-label-md hover:border-primary transition-colors">{{ t }}</button>{% endfor %}
+    <span class="ml-auto flex items-center gap-3 text-body-sm"><span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-navy"></span>Luật cứng</span><span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-teal"></span>Luật mềm</span></span>
+  </div>
+</section>
+
+<div class="grid grid-cols-1 xl:grid-cols-[1fr_380px] gap-gutter-lg items-start">
+  <section id="rules" class="flex flex-col gap-gutter-md min-w-0 stagger">
+    {% for rid, d in RULE_DOC.items() %}
+    {% set outs = a.fired.get(rid, []) %}
+    <article data-row data-stage="{{ d.stage }}" data-kind="{{ d.kind }}" data-fired="{{ 'fired' if outs else 'no' }}"
+      class="lift bg-surface border rounded-md shadow-sm p-gutter-md flex flex-col gap-gutter-sm border-l-4 {{ 'border-l-navy border-outline' if d.kind == 'hard' else 'border-l-teal border-outline' }}">
+      <header class="flex flex-wrap items-center gap-gutter-sm">
+        {{ rule_chip(rid) }}
+        <h3 class="font-headline text-title-md text-navy">{{ d.ten }}</h3>
+        <span class="text-label-sm font-label inline-flex items-center gap-1 {{ 'text-navy' if d.kind == 'hard' else 'text-on-teal-container' }}">
+          <span class="material-symbols-outlined text-label-md">{{ 'lock' if d.kind == 'hard' else 'tune' }}</span>{{ 'Luật cứng – CTĐT/quy chế' if d.kind == 'hard' else 'Luật mềm – gợi ý' }}</span>
+        {% if d.pts %}<span class="px-2 rounded bg-teal-container text-on-teal-container font-label text-label-md tabular-nums">{{ d.pts }}</span>{% endif %}
+        <span class="ml-auto px-2 py-0.5 rounded-full text-label-sm font-label {{ 'bg-success-container text-on-success-container' if outs else 'bg-neutral-container text-on-neutral-container' }}">
+          {{ 'Đã kích hoạt × ' ~ outs|length if outs else 'Không kích hoạt' }}</span>
+      </header>
+      <dl class="grid grid-cols-1 md:grid-cols-[110px_1fr] gap-x-gutter-md gap-y-1 text-body-sm">
+        <dt class="font-label text-text-secondary">Điều kiện (IF)</dt><dd>{{ d.if_ }}</dd>
+        <dt class="font-label text-text-secondary">Kết luận (THEN)</dt><dd>{{ d.then }}</dd>
+        <dt class="font-label text-text-secondary">Giải thích</dt><dd class="text-on-neutral-container">{{ d.explain }}</dd>
+      </dl>
+      {% if outs %}<details class="text-body-sm"><summary class="cursor-pointer text-primary font-label text-label-md">Kết quả với hồ sơ này ({{ outs|length }})</summary>
+        <ul class="mt-2 max-h-40 overflow-y-auto list-disc pl-5 flex flex-col gap-1">{% for o in outs %}<li>{{ o }}</li>{% endfor %}</ul></details>{% endif %}
+    </article>{% endfor %}
+  </section>
+
+  <aside class="bg-surface border border-outline rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md xl:sticky xl:top-gutter-lg">
+    <div class="flex items-center justify-between"><h2 class="font-headline text-headline-md text-navy">Dấu vết suy diễn</h2>
+      <button id="replay" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90"><span class="material-symbols-outlined text-title-md">replay</span>Phát lại</button></div>
+    <label class="font-label text-label-md text-text-secondary flex flex-col gap-1">Chọn học phần
+      <select id="pick" class="rounded border-outline text-body-md text-on-surface">
+        {% for c in a.suggest %}<option value="{{ c.id }}">{{ c.id }} – {{ c.ten }}</option>{% endfor %}</select></label>
+    {% for c in a.suggest %}
+    <div class="trace" data-c="{{ c.id }}" {{ 'hidden' if not loop.first }}>
+      <p class="text-body-sm text-text-secondary mb-2">Sự kiện → Luật → Kết luận · {{ badge(c.status) }}</p>
+      <ol class="flex flex-col gap-gutter-sm border-l-2 border-outline pl-4">
+        {% for r in c.reasons %}
+        <li class="trace-step relative text-body-sm"><span class="absolute -left-[22px] top-1 w-3 h-3 rounded-full {{ 'bg-navy' if RULE_DOC[r.rule].kind == 'hard' else 'bg-teal' }}"></span>
+          {{ rule_chip(r.rule, r.delta) }} <span>{{ r.text }}</span></li>{% endfor %}
+        <li class="trace-step relative text-body-sm font-label text-navy"><span class="absolute -left-[22px] top-1 w-3 h-3 rounded-full bg-primary"></span>
+          Kết luận: {{ c.score if c.status != 'chan' else '—' }} điểm → {{ STATUS[c.status][0] }}</li>
+      </ol>
+    </div>{% endfor %}
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+(function(){
+  var root=document.getElementById('rules'), st={stage:'',kind:'',fired:''};
+  function run(){ applyFilters(root,st);
+    document.querySelectorAll('.stage-btn').forEach(function(b){ b.setAttribute('aria-pressed', st.stage===b.dataset.stage); }); }
+  document.querySelectorAll('.stage-btn').forEach(function(b){ b.onclick=function(){ st.stage = st.stage===b.dataset.stage ? '' : b.dataset.stage; run(); }; });
+  allst.onclick=function(){ st.stage=''; run(); };
+  document.querySelectorAll('.tab').forEach(function(t){ t.onclick=function(){
+    var k=t.dataset.tab; st.kind=(k==='hard'||k==='soft')?k:''; st.fired=(k==='fired')?'fired':'';
+    document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('bg-navy',x===t); x.classList.toggle('text-on-navy',x===t); }); run(); }; });
+  document.querySelector('.tab').click();
+  pick.onchange=function(){ document.querySelectorAll('.trace').forEach(function(t){ t.hidden = t.dataset.c!==pick.value; }); };
+  replay.onclick=function(){
+    var steps=document.querySelectorAll('.trace:not([hidden]) .trace-step'), i=0;
+    steps.forEach(function(s){ s.classList.add('hidden-step'); });
+    (function next(){ if(i>=steps.length) return; var s=steps[i++]; s.classList.remove('hidden-step'); s.style.animation='none'; void s.offsetWidth; s.style.animation=''; setTimeout(next,450); })();
+  };
+})();
+</script>{% endblock %}

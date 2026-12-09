@@ -1,0 +1,1560 @@
+{
+ "nguon": "CTĐT Trí tuệ nhân tạo (Kỹ sư) khóa 2024, VKU",
+ "tong_tin_chi": 160,
+ "ghi_chu": [
+  "Mã AI2029 trùng trong tài liệu gốc cho 2 môn khác nhau (Hệ khuyến nghị, Phân tích dữ liệu chuỗi thời gian); môn thứ hai đặt id AI2029_b.",
+  "vai_tro: chung = học chung; HTTM = Hệ thống thông minh; PTDL = Phân tích dữ liệu."
+ ],
+ "courses": [
+  {
+   "id": "SS1001",
+   "ma": "SS1001",
+   "ten": "Triết học Mác - Lênin",
+   "tin_chi": 3.0,
+   "ly_thuyet": 3.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 6
+    }
+   }
+  },
+  {
+   "id": "SS1002",
+   "ma": "SS1002",
+   "ten": "Kinh tế chính trị Mác –Lênin",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 7
+    }
+   }
+  },
+  {
+   "id": "SS1003",
+   "ma": "SS1003",
+   "ten": "Chủ nghĩa xã hội khoa học",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 7
+    }
+   }
+  },
+  {
+   "id": "SS1004",
+   "ma": "SS1004",
+   "ten": "Tư tưởng Hồ Chí Minh",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 8
+    }
+   }
+  },
+  {
+   "id": "SS1005",
+   "ma": "SS1005",
+   "ten": "Lịch sử Đảng Cộng sản Việt Nam",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 8
+    }
+   }
+  },
+  {
+   "id": "SS1006",
+   "ma": "SS1006",
+   "ten": "Pháp luật đại cương",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 6
+    }
+   }
+  },
+  {
+   "id": "ENG-ELE1",
+   "ma": "ENG-ELE1",
+   "ten": "Tiếng Anh 1",
+   "tin_chi": 3.0,
+   "ly_thuyet": 3.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 1
+    }
+   }
+  },
+  {
+   "id": "ENG-ELE2",
+   "ma": "ENG-ELE2",
+   "ten": "Tiếng Anh 2",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [
+    "ENG-ELE1"
+   ],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 2
+    }
+   }
+  },
+  {
+   "id": "ENG-ELE3",
+   "ma": "ENG-ELE3",
+   "ten": "Tiếng Anh 3",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [
+    "ENG-ELE2"
+   ],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 3
+    }
+   }
+  },
+  {
+   "id": "DE1002",
+   "ma": "DE1002",
+   "ten": "Khởi nghiệp và đổi mới sáng tạo",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 2
+    }
+   }
+  },
+  {
+   "id": "CS1001",
+   "ma": "CS1001",
+   "ten": "Nhập môn ngành và kỹ năng mềm",
+   "tin_chi": 2.0,
+   "ly_thuyet": 1.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 1
+    }
+   }
+  },
+  {
+   "id": "CS1002",
+   "ma": "CS1002",
+   "ten": "Lập trình cơ bản",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 1
+    }
+   }
+  },
+  {
+   "id": "NS1010",
+   "ma": "NS1010",
+   "ten": "Đại số tuyến tính",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 2
+    }
+   }
+  },
+  {
+   "id": "NS1011",
+   "ma": "NS1011",
+   "ten": "Giải tích 1",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 1
+    }
+   }
+  },
+  {
+   "id": "NS1012",
+   "ma": "NS1012",
+   "ten": "Giải tích 2",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [
+    "NS1011"
+   ],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 3
+    }
+   }
+  },
+  {
+   "id": "NS1013",
+   "ma": "NS1013",
+   "ten": "Xác suất thống kê",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 3
+    }
+   }
+  },
+  {
+   "id": "NS1015",
+   "ma": "NS1015",
+   "ten": "Vật lý",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC ĐẠI CƯƠNG",
+     "hoc_ky_goi_y": 3
+    }
+   }
+  },
+  {
+   "id": "AI2010",
+   "ma": "AI2010",
+   "ten": "Tiếng Anh chuyên ngành 1",
+   "tin_chi": 2.0,
+   "ly_thuyet": 1.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC BỔ TRỢ",
+     "hoc_ky_goi_y": 1
+    }
+   }
+  },
+  {
+   "id": "AI2011",
+   "ma": "AI2011",
+   "ten": "Tiếng Anh chuyên ngành 2",
+   "tin_chi": 2.0,
+   "ly_thuyet": 1.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC BỔ TRỢ",
+     "hoc_ky_goi_y": 2
+    }
+   }
+  },
+  {
+   "id": "FL2018",
+   "ma": "FL2018",
+   "ten": "Tiếng Anh nâng cao 1",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC BỔ TRỢ",
+     "hoc_ky_goi_y": 3
+    }
+   }
+  },
+  {
+   "id": "FL2019",
+   "ma": "FL2019",
+   "ten": "Tiếng Anh nâng cao 2",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC BỔ TRỢ",
+     "hoc_ky_goi_y": 4
+    }
+   }
+  },
+  {
+   "id": "FL2020",
+   "ma": "FL2020",
+   "ten": "Tiếng Anh nâng cao 3",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC BỔ TRỢ",
+     "hoc_ky_goi_y": 5
+    }
+   }
+  },
+  {
+   "id": "FL2021",
+   "ma": "FL2021",
+   "ten": "Tiếng Anh nâng cao 4",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "KIẾN THỨC BỔ TRỢ",
+     "hoc_ky_goi_y": 6
+    }
+   }
+  },
+  {
+   "id": "AI2001",
+   "ma": "AI2001",
+   "ten": "Lập trình Python",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở lập trình",
+     "hoc_ky_goi_y": 2
+    }
+   }
+  },
+  {
+   "id": "CS2001",
+   "ma": "CS2001",
+   "ten": "Lập trình hướng đối tượng",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở lập trình",
+     "hoc_ky_goi_y": 1
+    }
+   }
+  },
+  {
+   "id": "CS2002",
+   "ma": "CS2002",
+   "ten": "Cơ sở dữ liệu",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.5,
+   "thuc_hanh": 0.5,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở lập trình",
+     "hoc_ky_goi_y": 1
+    }
+   }
+  },
+  {
+   "id": "CS2003",
+   "ma": "CS2003",
+   "ten": "Cấu trúc dữ liệu và giải thuật",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở lập trình",
+     "hoc_ky_goi_y": 2
+    }
+   }
+  },
+  {
+   "id": "CS2023",
+   "ma": "CS2023",
+   "ten": "Phân tích và thiết kế giải thuật",
+   "tin_chi": 2.0,
+   "ly_thuyet": 1.5,
+   "thuc_hanh": 0.5,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở lập trình",
+     "hoc_ky_goi_y": 5
+    }
+   }
+  },
+  {
+   "id": "AI2002",
+   "ma": "AI2002",
+   "ten": "Toán rời rạc",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở lập trình",
+     "hoc_ky_goi_y": 4
+    }
+   }
+  },
+  {
+   "id": "AI2003",
+   "ma": "AI2003",
+   "ten": "Toán cho Học máy 1",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở lập trình",
+     "hoc_ky_goi_y": 4
+    }
+   }
+  },
+  {
+   "id": "CE2003",
+   "ma": "CE2003",
+   "ten": "Kiến trúc máy tính",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 0.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở hệ thống",
+     "hoc_ky_goi_y": 2
+    }
+   }
+  },
+  {
+   "id": "NIS2001",
+   "ma": "NIS2001",
+   "ten": "Mạng máy tính",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở hệ thống",
+     "hoc_ky_goi_y": 3
+    }
+   }
+  },
+  {
+   "id": "CS2005",
+   "ma": "CS2005",
+   "ten": "Phân tích và thiết kế hệ thống",
+   "tin_chi": 3.0,
+   "ly_thuyet": 3.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở hệ thống",
+     "hoc_ky_goi_y": 3
+    }
+   }
+  },
+  {
+   "id": "CS2008",
+   "ma": "CS2008",
+   "ten": "Thiết kế web",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở công nghệ",
+     "hoc_ky_goi_y": 2
+    }
+   }
+  },
+  {
+   "id": "CS2009",
+   "ma": "CS2009",
+   "ten": "Công nghệ và lập trình web",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở công nghệ",
+     "hoc_ky_goi_y": 3
+    }
+   }
+  },
+  {
+   "id": "CS2010",
+   "ma": "CS2010",
+   "ten": "Lập trình Java",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở công nghệ",
+     "hoc_ky_goi_y": 4
+    }
+   }
+  },
+  {
+   "id": "CS2011",
+   "ma": "CS2011",
+   "ten": "Lập trình di động",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở công nghệ",
+     "hoc_ky_goi_y": 4
+    }
+   }
+  },
+  {
+   "id": "CE2017",
+   "ma": "CE2017",
+   "ten": "Vi điều khiển",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở công nghệ",
+     "hoc_ky_goi_y": 4
+    }
+   }
+  },
+  {
+   "id": "AI2004",
+   "ma": "AI2004",
+   "ten": "Trí tuệ nhân tạo",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức cơ sở công nghệ",
+     "hoc_ky_goi_y": 4
+    }
+   }
+  },
+  {
+   "id": "AI2005",
+   "ma": "AI2005",
+   "ten": "Đồ án cơ sở 1",
+   "tin_chi": 1.0,
+   "ly_thuyet": null,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Đồ án cơ sở",
+     "hoc_ky_goi_y": 2
+    }
+   }
+  },
+  {
+   "id": "AI2006",
+   "ma": "AI2006",
+   "ten": "Đồ án cơ sở 2",
+   "tin_chi": 1.0,
+   "ly_thuyet": null,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Đồ án cơ sở",
+     "hoc_ky_goi_y": 3
+    }
+   }
+  },
+  {
+   "id": "AI2007",
+   "ma": "AI2007",
+   "ten": "Đồ án cơ sở 3",
+   "tin_chi": 1.0,
+   "ly_thuyet": null,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Đồ án cơ sở",
+     "hoc_ky_goi_y": 4
+    }
+   }
+  },
+  {
+   "id": "AI2008",
+   "ma": "AI2008",
+   "ten": "Đồ án cơ sở 4",
+   "tin_chi": 1.0,
+   "ly_thuyet": null,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Đồ án cơ sở",
+     "hoc_ky_goi_y": 5
+    }
+   }
+  },
+  {
+   "id": "AI2012",
+   "ma": "AI2012",
+   "ten": "Toán cho học máy 2",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức chuyên ngành bắt buộc",
+     "hoc_ky_goi_y": 5
+    }
+   }
+  },
+  {
+   "id": "AI2013",
+   "ma": "AI2013",
+   "ten": "Học máy",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức chuyên ngành bắt buộc",
+     "hoc_ky_goi_y": 5
+    }
+   }
+  },
+  {
+   "id": "AI2014",
+   "ma": "AI2014",
+   "ten": "Học sâu",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "Nhóm kiến thức chuyên ngành bắt buộc",
+     "hoc_ky_goi_y": 6
+    }
+   }
+  },
+  {
+   "id": "AI2024",
+   "ma": "AI2024",
+   "ten": "Hệ chuyên gia",
+   "tin_chi": 2.0,
+   "ly_thuyet": 1.5,
+   "thuc_hanh": 0.5,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 6
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "AI2025",
+   "ma": "AI2025",
+   "ten": "Học tăng cường",
+   "tin_chi": 2.0,
+   "ly_thuyet": 1.5,
+   "thuc_hanh": 0.5,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 6
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "AI2023",
+   "ma": "AI2023",
+   "ten": "Thị giác máy tính",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 7
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 7
+    }
+   }
+  },
+  {
+   "id": "AI2022",
+   "ma": "AI2022",
+   "ten": "Xử lý ngôn ngữ tự nhiên",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 7
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 7
+    }
+   }
+  },
+  {
+   "id": "CE2037",
+   "ma": "CE2037",
+   "ten": "Kỹ thuật Robot",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 8
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "AI2029",
+   "ma": "AI2029",
+   "ten": "Hệ khuyến nghị",
+   "tin_chi": 2.0,
+   "ly_thuyet": 1.5,
+   "thuc_hanh": 0.5,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 8
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 8
+    }
+   }
+  },
+  {
+   "id": "AI2015",
+   "ma": "AI2015",
+   "ten": "Chuyên đề 1",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 5
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 5
+    }
+   }
+  },
+  {
+   "id": "AI2016",
+   "ma": "AI2016",
+   "ten": "Chuyên đề 2",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 6
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 6
+    }
+   }
+  },
+  {
+   "id": "AI2017",
+   "ma": "AI2017",
+   "ten": "Chuyên đề 3",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 7
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 7
+    }
+   }
+  },
+  {
+   "id": "AI2018",
+   "ma": "AI2018",
+   "ten": "Chuyên đề 4",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 8
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 8
+    }
+   }
+  },
+  {
+   "id": "AI2019",
+   "ma": "AI2019",
+   "ten": "Đồ án chuyên ngành 1",
+   "tin_chi": 1.0,
+   "ly_thuyet": null,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 6
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 6
+    }
+   }
+  },
+  {
+   "id": "AI2020",
+   "ma": "AI2020",
+   "ten": "Đồ án chuyên ngành 2",
+   "tin_chi": 1.0,
+   "ly_thuyet": null,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 7
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 7
+    }
+   }
+  },
+  {
+   "id": "AI2021",
+   "ma": "AI2021",
+   "ten": "Đồ án chuyên ngành 3",
+   "tin_chi": 1.0,
+   "ly_thuyet": null,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 8
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 8
+    }
+   }
+  },
+  {
+   "id": "AI2026",
+   "ma": "AI2026",
+   "ten": "Kho dữ liệu",
+   "tin_chi": 2.0,
+   "ly_thuyet": 1.5,
+   "thuc_hanh": 0.5,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 6
+    }
+   }
+  },
+  {
+   "id": "AI2027",
+   "ma": "AI2027",
+   "ten": "Phân tích dữ liệu",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 6
+    }
+   }
+  },
+  {
+   "id": "AI2030",
+   "ma": "AI2030",
+   "ten": "Xử lý dữ liệu lớn",
+   "tin_chi": 2.0,
+   "ly_thuyet": 1.5,
+   "thuc_hanh": 0.5,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn bắt buộc",
+     "hoc_ky_goi_y": 8
+    }
+   }
+  },
+  {
+   "id": "AI2029_b",
+   "ma": "AI2029",
+   "ten": "Phân tích dữ liệu chuỗi thời gian",
+   "tin_chi": 2.0,
+   "ly_thuyet": 1.5,
+   "thuc_hanh": 0.5,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "AI2031",
+   "ma": "AI2031",
+   "ten": "Khai phá dữ liệu web",
+   "tin_chi": 2.0,
+   "ly_thuyet": 1.5,
+   "thuc_hanh": 0.5,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "AI2032",
+   "ma": "AI2032",
+   "ten": "Đạo đức trong AI",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 0.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "AI2033",
+   "ma": "AI2033",
+   "ten": "Ngôn ngữ R",
+   "tin_chi": 2.0,
+   "ly_thuyet": 1.5,
+   "thuc_hanh": 0.5,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "NIS2002",
+   "ma": "NIS2002",
+   "ten": "An toàn và bảo mật thông tin",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "NIS2003",
+   "ma": "NIS2003",
+   "ten": "Điện toán đám mây",
+   "tin_chi": 3.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "CS2022",
+   "ma": "CS2022",
+   "ten": "Quản trị dự án",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "CS2019",
+   "ma": "CS2019",
+   "ten": "Công nghệ phần mềm",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": 0.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "CS2036",
+   "ma": "CS2036",
+   "ten": "Thiết kế UX/UI",
+   "tin_chi": 2.0,
+   "ly_thuyet": 1.5,
+   "thuc_hanh": 0.5,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "CS2004",
+   "ma": "CS2004",
+   "ten": "Lập trình mạng",
+   "tin_chi": 2.0,
+   "ly_thuyet": 1.5,
+   "thuc_hanh": 0.5,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "FL2022",
+   "ma": "FL2022",
+   "ten": "Tiếng Hàn 1",
+   "tin_chi": 2.0,
+   "ly_thuyet": 2.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "FL2023",
+   "ma": "FL2023",
+   "ten": "Tiếng Hàn 2",
+   "tin_chi": 3.0,
+   "ly_thuyet": 3.0,
+   "thuc_hanh": null,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "HTTM": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    },
+    "PTDL": {
+     "loai": "tu_chon",
+     "nhom": "Kiến thức tự chọn tự do (chọn 9TC)",
+     "hoc_ky_goi_y": null
+    }
+   }
+  },
+  {
+   "id": "AI2009",
+   "ma": "AI2009",
+   "ten": "Thực tập thực tế",
+   "tin_chi": 1.0,
+   "ly_thuyet": null,
+   "thuc_hanh": 1.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "THỰC TẬP VÀ ĐỒ ÁN TỐT NGHIỆP",
+     "hoc_ky_goi_y": 5
+    }
+   }
+  },
+  {
+   "id": "AI3001",
+   "ma": "AI3001",
+   "ten": "Thực tập doanh nghiệp",
+   "tin_chi": 3.0,
+   "ly_thuyet": null,
+   "thuc_hanh": 3.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "THỰC TẬP VÀ ĐỒ ÁN TỐT NGHIỆP",
+     "hoc_ky_goi_y": 7
+    }
+   }
+  },
+  {
+   "id": "AI3002",
+   "ma": "AI3002",
+   "ten": "Thực tập tốt nghiệp",
+   "tin_chi": 4.0,
+   "ly_thuyet": null,
+   "thuc_hanh": 4.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "THỰC TẬP VÀ ĐỒ ÁN TỐT NGHIỆP",
+     "hoc_ky_goi_y": 9
+    }
+   }
+  },
+  {
+   "id": "AI3003",
+   "ma": "AI3003",
+   "ten": "Đồ án tốt nghiệp",
+   "tin_chi": 10.0,
+   "ly_thuyet": null,
+   "thuc_hanh": 10.0,
+   "tien_quyet": [],
+   "hoc_truoc": [],
+   "song_hanh": [],
+   "vai_tro": {
+    "chung": {
+     "loai": "bat_buoc",
+     "nhom": "THỰC TẬP VÀ ĐỒ ÁN TỐT NGHIỆP",
+     "hoc_ky_goi_y": 9
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+/* Animation nhẹ, dùng cùng token với Stitch (panel-enter 180ms, state-change 120ms) */
+@keyframes page-in { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:none} }
+@keyframes row-in  { from {opacity:0; transform:translateX(-6px)} to {opacity:1; transform:none} }
+@keyframes toast-in{ from {opacity:0; transform:translateY(12px) scale(.98)} to {opacity:1; transform:none} }
+@keyframes dlg-in  { from {opacity:0; transform:scale(.96)} to {opacity:1; transform:none} }
+@keyframes trace-in{ from {opacity:0; transform:translateY(6px)} to {opacity:1; transform:none} }
+@keyframes pulse-ring { 0%{box-shadow:0 0 0 0 rgba(15,157,138,.45)} 100%{box-shadow:0 0 0 10px rgba(15,157,138,0)} }
+
+.page-in { animation: page-in 180ms cubic-bezier(.2,0,0,1) both; }
+.stagger > * { animation: row-in 220ms cubic-bezier(.2,0,0,1) both; animation-delay: calc(var(--i, 0) * 35ms); }
+.bar-fill { width: 0; transition: width 700ms cubic-bezier(.2,0,0,1); }
+.toasts { position: fixed; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 8px; z-index: 60; }
+.toast { animation: toast-in 200ms cubic-bezier(.2,0,0,1) both; transition: opacity .3s, transform .3s; }
+.toast.out { opacity: 0; transform: translateY(8px); }
+dialog[open] { animation: dlg-in 160ms ease-out both; }
+dialog::backdrop { background: rgba(23,43,77,.45); }
+.trace-step { animation: trace-in 260ms cubic-bezier(.2,0,0,1) both; }
+.trace-step.hidden-step { display: none; }
+.pulse { animation: pulse-ring 1.2s ease-out 2; }
+.lift { transition: transform 120ms ease-out, box-shadow 120ms ease-out; }
+.lift:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(23,43,77,.08); }
+.stage-btn[aria-pressed="true"] { background:#2563EB; color:#fff; border-color:#2563EB; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation: none !important; transition: none !important; } }

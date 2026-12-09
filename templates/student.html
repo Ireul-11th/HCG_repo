@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, rule_chip, reasons with context %}
+{% block title %}Thông tin sinh viên{% endblock %}
+{% block content %}
+<form method="post" id="svform" class="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-gutter-lg items-start">
+  <div class="flex flex-col gap-gutter-lg min-w-0">
+    <section class="bg-surface border border-outline rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-navy">Hồ sơ học tập & nguyện vọng</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1 font-label text-label-md text-text-secondary md:col-span-2">Họ tên
+          <input name="ten" value="{{ sv.ten }}" class="rounded border-outline text-body-md text-on-surface"></label>
+        <div class="flex flex-col gap-1 font-label text-label-md text-text-secondary">Định hướng
+          <div class="flex gap-2">{% for k, v in DINH_HUONG.items() %}
+            <label class="flex-1"><input type="radio" name="dinh_huong" value="{{ k }}" class="peer sr-only" {{ 'checked' if sv.dinh_huong == k }}>
+              <span class="block text-center rounded border border-outline py-2 cursor-pointer text-on-surface peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-colors">{{ v }}</span></label>{% endfor %}</div></div>
+        <label class="flex flex-col gap-1 font-label text-label-md text-text-secondary">Học kỳ hiện tại
+          <input type="number" min="1" max="10" name="hoc_ky" value="{{ sv.hoc_ky }}" class="rounded border-outline text-body-md text-on-surface"></label>
+        <label class="flex flex-col gap-1 font-label text-label-md text-text-secondary">GPA tích lũy (thang 4.0)
+          <input type="number" step="0.01" min="0" max="4" name="gpa" value="{{ sv.gpa }}" class="rounded border-outline text-body-md text-on-surface"></label>
+        <label class="flex flex-col gap-1 font-label text-label-md text-text-secondary">Số tín chỉ muốn học: <b id="tcv" class="text-navy tabular-nums">{{ sv.muon_hoc_tc }}</b>
+          <input type="range" min="{{ CFG.tin_chi_toi_thieu }}" max="{{ CFG.tin_chi_toi_da_mo_rong }}" name="muon_hoc_tc" value="{{ sv.muon_hoc_tc }}" oninput="tcv.textContent=this.value" class="accent-primary"></label>
+      </div>
+      <div class="flex flex-col gap-2 font-label text-label-md text-text-secondary">Hướng quan tâm (chọn nhiều)
+        <div class="flex flex-wrap gap-2">{% for k, v in HUONG.items() %}
+          <label><input type="checkbox" name="huong_quan_tam" value="{{ k }}" class="peer sr-only" {{ 'checked' if k in sv.huong_quan_tam }}>
+            <span class="inline-block rounded-full border border-outline px-3 py-1 cursor-pointer text-on-surface peer-checked:bg-teal-container peer-checked:text-on-teal-container peer-checked:border-teal transition-colors">{{ v }}</span></label>{% endfor %}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1 font-label text-label-md text-text-secondary">Số buổi vắng không phép
+          <input id="vkp" type="number" step="0.5" min="0" name="vang_khong_phep" value="{{ sv.vang_khong_phep or 0 }}" class="rounded border-outline text-body-md text-on-surface"></label>
+        <label class="flex flex-col gap-1 font-label text-label-md text-text-secondary">Số buổi vắng có phép
+          <input id="vcp" type="number" step="0.5" min="0" name="vang_co_phep" value="{{ sv.vang_co_phep or 0 }}" class="rounded border-outline text-body-md text-on-surface"></label>
+        <label class="inline-flex items-center gap-2 font-label text-label-lg"><input id="hp" type="checkbox" name="dong_hoc_phi_dung_han" class="rounded text-primary" {{ 'checked' if sv.dong_hoc_phi_dung_han is not defined or sv.dong_hoc_phi_dung_han }}> Đóng học phí đúng hạn</label>
+        <label class="inline-flex items-center gap-2 font-label text-label-lg"><input type="checkbox" name="duoc_hoc_vuot" class="rounded text-primary" {{ 'checked' if sv.duoc_hoc_vuot }}> Được học vượt (trần {{ CFG.tin_chi_toi_da_mo_rong }} TC)</label>
+      </div>
+    </section>
+
+    <section class="bg-surface border border-outline rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-navy">Kết quả học phần</h2>
+        <input id="mq" type="search" placeholder="Tìm học phần…" class="rounded border-outline text-body-md w-64">
+      </div>
+      <p class="text-body-sm text-text-secondary">Với mỗi học phần, chọn "Đã đạt" hoặc "Đã rớt"; để trống nếu chưa học.</p>
+      <div id="mlist" class="max-h-[420px] overflow-y-auto divide-y divide-outline border border-outline rounded">
+        {% for c in all_courses %}
+        {% set cur = 'dat' if c.id in sv.da_dat else ('rot' if c.id in sv.rot else '') %}
+        <div data-row data-q="{{ c.id }} {{ c.ten }}" class="flex items-center gap-3 px-3 py-2 hover:bg-surface-subtle">
+          <span class="font-label text-label-md text-navy tabular-nums w-20">{{ c.id }}</span>
+          <span class="flex-1 text-body-sm">{{ c.ten }}</span><span class="text-body-sm text-text-secondary tabular-nums w-10">{{ '%g'|format(c.tin_chi) }} TC</span>
+          <select name="st_{{ c.id }}" data-tc="{{ c.tin_chi }}" class="mc rounded border-outline text-body-sm py-1">
+            <option value="">—</option><option value="dat" {{ 'selected' if cur == 'dat' }}>Đã đạt</option><option value="rot" {{ 'selected' if cur == 'rot' }}>Đã rớt</option></select>
+        </div>{% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <aside class="flex flex-col gap-gutter-md xl:sticky xl:top-gutter-lg">
+    <div class="bg-surface border border-outline rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-navy">Tóm tắt trực tiếp</h2>
+      <div class="flex justify-between text-body-md"><span class="text-text-secondary">Tổng tín chỉ đã đạt</span><b id="sTC" class="text-navy tabular-nums">0 / {{ a.tc_tong }}</b></div>
+      <div class="flex justify-between text-body-md"><span class="text-text-secondary">Điểm vắng tính được</span><b id="sV" class="text-navy tabular-nums">0</b></div>
+      <p class="text-body-sm text-text-secondary -mt-2">Ngưỡng quy chế: {{ CFG.nguong_diem_vang }} (vắng KP × {{ CFG.diem_vang_khong_phep }}, có phép × {{ CFG.diem_vang_co_phep }})</p>
+      <div>
+        <h3 class="font-label text-label-md text-text-secondary mb-2">Xem trước cảnh báo W1 / W2</h3>
+        <div id="w1" class="rounded p-gutter-sm text-body-sm mb-2"></div><div id="w2" class="rounded p-gutter-sm text-body-sm"></div>
+      </div>
+      <button type="submit" class="inline-flex items-center justify-center gap-2 px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity"><span class="material-symbols-outlined">play_arrow</span>Chạy suy diễn</button>
+      <a href="/dat-lai" data-confirm="Đặt lại về sinh viên mẫu? Hồ sơ tùy chỉnh sẽ bị xóa." class="text-center px-gutter-md py-gutter-sm rounded border border-outline font-label text-label-lg text-navy hover:bg-surface-subtle">Đặt lại</a>
+      <div class="border-t border-outline pt-gutter-md"><label class="font-label text-label-md text-text-secondary flex flex-col gap-1">Tải SV mẫu
+        <select onchange="if(this.value)location.href='/chon/'+this.value" class="rounded border-outline text-body-md text-on-surface"><option value="">Chọn…</option>
+        {% for k, s in samples.items() %}<option value="{{ k }}">{{ s.ten }}</option>{% endfor %}</select></label></div>
+    </div>
+  </aside>
+</form>
+{% endblock %}
+{% block scripts %}<script>
+(function(){
+  var NG={{ CFG.nguong_diem_vang }}, KP={{ CFG.diem_vang_khong_phep }}, CP={{ CFG.diem_vang_co_phep }}, TONG={{ a.tc_tong }}, CHAN={{ CFG.chan_dang_ky_neu_no_hoc_phi|tojson }};
+  function upd(){
+    var tc=0; document.querySelectorAll('select.mc').forEach(function(s){ if(s.value==='dat') tc+=parseFloat(s.dataset.tc); });
+    var v=(parseFloat(vkp.value)||0)*KP+(parseFloat(vcp.value)||0)*CP;
+    sTC.textContent=tc+' / '+TONG; sV.textContent=v;
+    var bad='bg-warning-container text-on-warning-container', ok='bg-success-container text-on-success-container';
+    w1.className='rounded p-gutter-sm text-body-sm mb-2 '+(v>NG?bad:ok);
+    w1.textContent=v>NG?'W1: điểm vắng '+v+' > '+NG+' → cảnh báo học vụ':'W1: chưa vượt ngưỡng vắng';
+    w2.className='rounded p-gutter-sm text-body-sm '+(hp.checked?ok:bad);
+    w2.textContent=hp.checked?'W2: đã đóng học phí đúng hạn':'W2: chưa đóng học phí → cảnh báo'+(CHAN?' và chặn đăng ký':'');
+  }
+  document.getElementById('svform').addEventListener('input',upd); upd();
+  mq.addEventListener('input',function(){ applyFilters(document.getElementById('mlist'),{q:mq.value}); });
+})();
+</script>{% endblock %}

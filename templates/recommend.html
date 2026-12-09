@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, rule_chip, reasons with context %}
+{% block title %}Gợi ý học phần{% endblock %}
+{% block content %}
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md">
+  <div class="bg-surface border border-outline rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-sm">
+    <h2 class="font-label text-label-md text-text-secondary">Hồ sơ & định hướng</h2>
+    <p class="font-headline text-headline-md text-navy">{{ sv.ten }}</p>
+    <p class="text-body-sm text-text-secondary">GPA <b class="text-navy tabular-nums">{{ sv.gpa }}</b> · Đã đạt <b class="text-navy tabular-nums">{{ '%g'|format(a.tc_dat) }}/{{ a.tc_tong }}</b> TC</p>
+    <div class="flex flex-wrap gap-1">{% for h in sv.huong_quan_tam %}<span class="px-2 py-0.5 rounded-full bg-teal-container text-on-teal-container text-label-sm font-label">{{ HUONG.get(h, h) }}</span>{% else %}<span class="text-body-sm text-text-secondary">Chưa chọn hướng quan tâm</span>{% endfor %}</div>
+  </div>
+  <div class="bg-surface border border-outline rounded-md shadow-sm p-gutter-lg lg:col-span-2 flex flex-col gap-gutter-sm">
+    <h2 class="font-label text-label-md text-text-secondary">Giới hạn tín chỉ học kỳ {{ sv.hoc_ky }}</h2>
+    <div class="flex items-end justify-between"><span class="text-metric-lg font-metric text-navy tabular-nums">{{ '%g'|format(a.tc_de_xuat) }} <span class="text-body-md text-text-secondary">/ {{ a.tc_max }} tín chỉ</span></span>
+      <span class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-full {{ 'bg-success-container text-on-success-container' if a.tc_de_xuat >= a.tc_min else 'bg-warning-container text-on-warning-container' }}">{{ 'Đạt ngưỡng hợp lệ' if a.tc_de_xuat >= a.tc_min else 'Dưới mức tối thiểu (R30)' }}</span></div>
+    <div class="h-3 rounded-full bg-neutral-container relative overflow-hidden"><div class="bar-fill h-full bg-teal rounded-full" data-w="{{ (a.tc_de_xuat / a.tc_max * 100)|round|int }}"></div></div>
+    <p class="text-body-sm text-text-secondary">Tối thiểu {{ a.tc_min }} – tối đa {{ a.tc_max }} TC{% if sv.muon_hoc_tc %} (sinh viên muốn học {{ sv.muon_hoc_tc }} TC){% endif %}.</p>
+  </div>
+</section>
+
+<section id="list" class="flex flex-col gap-gutter-md">
+  <div class="bg-surface border border-outline rounded-md shadow-sm p-gutter-md flex flex-wrap items-center gap-gutter-md">
+    <div class="relative flex-1 min-w-[220px]"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">search</span>
+      <input id="fq" type="search" placeholder="Tìm mã hoặc tên học phần" class="w-full pl-10 rounded border-outline text-body-md focus:border-primary focus:ring-1 focus:ring-primary"></div>
+    <select id="fs" class="rounded border-outline text-body-md"><option value="">Tất cả trạng thái</option>
+      {% for k in ['de_xuat','du_dk','canh_bao','chan'] %}<option value="{{ k }}">{{ STATUS[k][0] }}</option>{% endfor %}</select>
+    <select id="fl" class="rounded border-outline text-body-md"><option value="">Bắt buộc & tự chọn</option><option>Bắt buộc</option><option>Tự chọn</option></select>
+    <label class="inline-flex items-center gap-2 font-label text-label-lg"><input id="fr" type="checkbox" class="rounded text-primary"> Chỉ hiện môn được đề xuất</label>
+    <span id="cnt" class="text-body-sm text-text-secondary tabular-nums"></span>
+  </div>
+  <div class="flex flex-col gap-gutter-sm stagger">
+    {% for c in a.suggest %}
+    <details data-row data-q="{{ c.id }} {{ c.ten }}" data-s="{{ c.status }}" data-l="{{ c.loai }}" style="--i:{{ [loop.index0, 14]|min }}"
+      class="lift bg-surface border rounded-md shadow-sm {{ 'border-teal' if c.status == 'de_xuat' else 'border-outline' }}">
+      <summary class="cursor-pointer list-none p-gutter-md flex flex-wrap items-center gap-gutter-md">
+        <span class="font-label text-label-lg text-navy tabular-nums w-20">{{ c.id }}</span>
+        <span class="flex-1 min-w-[200px]"><span class="text-body-md font-medium">{{ c.ten }}</span><br><span class="text-body-sm text-text-secondary">{{ '%g'|format(c.tc) }} tín chỉ · {{ c.loai }}{% if c.hk %} · lộ trình HK{{ c.hk }}{% endif %}</span></span>
+        {{ badge(c.status) }}
+        <span class="text-right w-24"><span class="block text-label-sm text-text-secondary">Điểm ưu tiên</span><span class="font-metric text-title-md tabular-nums {{ 'text-on-teal-container' if c.status == 'de_xuat' else 'text-navy' }}">{{ c.score if c.status != 'chan' else '—' }}</span></span>
+        <span class="text-primary font-label text-label-md inline-flex items-center">Vì sao?<span class="material-symbols-outlined">expand_more</span></span>
+      </summary>
+      <div class="border-t border-outline p-gutter-md bg-surface-subtle rounded-b-md">{{ reasons(c.reasons) }}</div>
+    </details>{% else %}<p class="text-text-secondary p-gutter-lg">Không có học phần để gợi ý.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script>
+(function(){
+  var root=document.getElementById('list');
+  function run(){
+    var st={q:fq.value,s:fs.value,l:fl.value}; if(fr.checked) st.s='de_xuat';
+    document.getElementById('cnt').textContent = applyFilters(root,st)+' học phần';
+  }
+  ['fq','fs','fl','fr'].forEach(function(i){document.getElementById(i).addEventListener('input',run);});
+  run();
+})();
+</script>{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, rule_chip, reasons with context %}
+{% block title %}Tổng quan{% endblock %}
+{% block content %}
+{% set pct = (a.tc_dat / a.tc_tong * 100)|round|int %}
+<section aria-label="Tổng quan học vụ" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md stagger">
+  <article style="--i:0" class="lift bg-surface border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+    <header class="flex items-center justify-between"><h2 class="font-label text-label-md text-text-secondary">GPA tích lũy</h2><span class="material-symbols-outlined text-primary">analytics</span></header>
+    <div class="flex items-end justify-between"><span class="text-metric-lg font-metric text-navy tabular-nums" data-count="{{ sv.gpa }}" data-dec="1">{{ sv.gpa }}</span><span class="text-body-sm text-text-secondary">Thang 4.0</span></div>
+  </article>
+  <article style="--i:1" class="lift bg-surface border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+    <header class="flex items-center justify-between"><h2 class="font-label text-label-md text-text-secondary">Tín chỉ đã tích lũy</h2><span class="material-symbols-outlined text-primary">library_books</span></header>
+    <div class="flex items-end justify-between"><span class="text-metric-lg font-metric text-navy tabular-nums"><span data-count="{{ a.tc_dat|int }}">{{ a.tc_dat|int }}</span>/{{ a.tc_tong }}</span><span class="text-body-sm text-text-secondary">{{ pct }}% CTĐT</span></div>
+  </article>
+  <article style="--i:2" class="lift bg-surface border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+    <header class="flex items-center justify-between"><h2 class="font-label text-label-md text-text-secondary">Tín chỉ đề xuất</h2><span class="material-symbols-outlined text-teal">auto_awesome</span></header>
+    <div class="flex items-end justify-between"><span class="text-metric-lg font-metric text-on-teal-container tabular-nums" data-count="{{ a.tc_de_xuat|int }}">{{ a.tc_de_xuat|int }}</span><span class="text-body-sm text-text-secondary">Giới hạn {{ a.tc_min }}–{{ a.tc_max }}</span></div>
+  </article>
+  <article style="--i:3" class="lift bg-surface border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+    <header class="flex items-center justify-between"><h2 class="font-label text-label-md text-text-secondary">Cảnh báo học vụ</h2><span class="material-symbols-outlined text-warning">warning</span></header>
+    <div class="flex items-end justify-between"><span class="text-metric-lg font-metric tabular-nums {{ 'text-warning' if a.warnings else 'text-success' }}" data-count="{{ a.warnings|length }}">{{ a.warnings|length }}</span>
+      <span class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-full {{ 'bg-warning-container text-on-warning-container' if a.warnings else 'bg-success-container text-on-success-container' }}">{{ 'Cần chú ý' if a.warnings else 'Ổn định' }}</span></div>
+  </article>
+</section>
+
+<div class="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-gutter-lg items-start">
+  <section class="flex flex-col gap-gutter-md min-w-0">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div><h2 class="font-headline text-headline-md text-navy">Học phần được gợi ý</h2>
+        <p class="text-body-sm text-on-neutral-container">Xếp theo trạng thái và điểm ưu tiên do hệ chuyên gia tính.</p></div>
+      <a href="/goi-y" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-title-md">arrow_forward</span>Xem đầy đủ</a>
+    </div>
+    {% if a.blocked_all %}<div class="rounded-md border border-error bg-error-container text-on-error-container p-gutter-md font-label text-label-lg flex items-center gap-2"><span class="material-symbols-outlined">block</span>Sinh viên đang bị chặn đăng ký (luật W2) nên hệ thống không đề xuất môn.</div>{% endif %}
+    <div class="bg-surface border border-outline rounded-md shadow-sm overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-surface-subtle border-b border-outline"><tr class="font-label text-label-md text-text-secondary">
+          <th class="pl-gutter-md pr-gutter-sm py-gutter-sm">Mã HP</th><th class="px-gutter-sm py-gutter-sm">Tên học phần</th>
+          <th class="px-gutter-sm py-gutter-sm text-right">Tín chỉ</th><th class="px-gutter-sm py-gutter-sm text-right">Điểm ưu tiên</th><th class="pl-gutter-sm pr-gutter-md py-gutter-sm">Trạng thái</th></tr></thead>
+        <tbody class="divide-y divide-outline stagger">
+          {% for c in a.suggest[:12] %}
+          <tr style="--i:{{ loop.index0 }}" class="hover:bg-surface-subtle transition-colors duration-state-change">
+            <td class="pl-gutter-md pr-gutter-sm py-gutter-md font-label text-label-lg text-navy tabular-nums">{{ c.id }}</td>
+            <td class="px-gutter-sm py-gutter-md text-body-md">{{ c.ten }}</td>
+            <td class="px-gutter-sm py-gutter-md text-right tabular-nums">{{ '%g'|format(c.tc) }}</td>
+            <td class="px-gutter-sm py-gutter-md text-right font-label text-label-lg tabular-nums {{ 'text-on-teal-container' if c.status == 'de_xuat' else 'text-navy' }}">{{ c.score if c.status != 'chan' else '—' }}</td>
+            <td class="pl-gutter-sm pr-gutter-md py-gutter-md">{{ badge(c.status) }}</td>
+          </tr>{% else %}<tr><td colspan="5" class="p-gutter-lg text-center text-text-secondary">Chưa có học phần nào được đề xuất.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside class="flex flex-col gap-gutter-md">
+    <div class="bg-surface border border-outline rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-navy">Lý do suy diễn</h2>
+      <div>
+        <div class="flex justify-between text-label-md font-label mb-1"><span class="text-text-secondary">Tín chỉ đề xuất</span><span class="tabular-nums text-navy">{{ '%g'|format(a.tc_de_xuat) }} / {{ a.tc_max }}</span></div>
+        <div class="h-2 rounded-full bg-neutral-container overflow-hidden"><div class="bar-fill h-full rounded-full {{ 'bg-teal' if a.tc_de_xuat >= a.tc_min else 'bg-warning' }}" data-w="{{ (a.tc_de_xuat / a.tc_max * 100)|round|int }}"></div></div>
+        <p class="text-body-sm text-text-secondary mt-1">Tối thiểu {{ a.tc_min }} TC</p>
+      </div>
+      {% for w in a.warnings %}<div class="rounded bg-warning-container text-on-warning-container p-gutter-sm text-body-sm flex gap-2"><span class="material-symbols-outlined text-title-md">warning</span>{{ w }}</div>{% endfor %}
+      <h3 class="font-label text-label-md text-text-secondary">Luật đã kích hoạt</h3>
+      <ul class="flex flex-col gap-gutter-sm stagger">
+        {% for rid, outs in a.fired.items() %}
+        <li style="--i:{{ loop.index0 }}" class="flex items-start gap-2 text-body-sm">{{ rule_chip(rid) }}
+          <span><b class="text-navy">{{ RULE_DOC[rid].ten }}</b> <span class="text-text-secondary tabular-nums">× {{ outs|length }}</span></span></li>{% endfor %}
+      </ul>
+      <a href="/suy-dien" class="text-primary font-label text-label-lg inline-flex items-center gap-1 hover:underline">Xem dấu vết chi tiết<span class="material-symbols-outlined text-title-md">arrow_forward</span></a>
+    </div>
+    <div class="bg-surface border border-outline rounded-md shadow-sm p-gutter-lg text-body-sm flex flex-col gap-2">
+      <h3 class="font-label text-label-md text-text-secondary">Chú giải</h3>
+      {% for s in ['de_xuat','du_dk','canh_bao','chan'] %}{{ badge(s) }}{% endfor %}
+    </div>
+  </aside>
+</div>
+{% endblock %}

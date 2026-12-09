@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{% endblock %} — Hệ chuyên gia tư vấn đăng ký học phần</title>
+  {% include "_head.html" %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+{% from "_macros.html" import badge, rule_chip, reasons %}
+{% set nav = [('dashboard','/','dashboard','Tổng quan'),('student','/sinh-vien','person','Thông tin sinh viên'),
+  ('recommend','/goi-y','fact_check','Gợi ý học phần'),('catalog','/danh-muc','menu_book','Danh mục học phần'),
+  ('inference','/suy-dien','account_tree','Giải thích suy diễn')] %}
+<div class="min-h-screen flex flex-col lg:flex-row">
+  <aside class="w-full lg:w-60 lg:shrink-0 bg-navy text-on-navy flex flex-col justify-between p-gutter-md lg:sticky lg:top-0 lg:h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs">
+        <div class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-title-md">school</span></div>
+        <div class="flex flex-col min-w-0"><span class="font-headline text-title-md">AI Course Advisor</span><span class="text-label-sm text-primary-container">Hệ chuyên gia ĐKHP</span></div>
+      </div>
+      <nav aria-label="Điều hướng chính" class="flex flex-col gap-gutter-xs">
+        {% for ep, href, icon, label in nav %}
+        <a href="{{ href }}" {% if active == ep %}aria-current="page"{% endif %}
+           class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change
+           {{ 'bg-primary text-on-primary' if active == ep else 'text-primary-container hover:bg-navy-hover hover:text-on-navy' }}">
+          <span class="material-symbols-outlined text-headline-md">{{ icon }}</span>{{ label }}
+        </a>{% endfor %}
+      </nav>
+    </div>
+    <div class="hidden lg:flex flex-col gap-gutter-xs px-gutter-sm pt-gutter-md border-t border-navy-hover">
+      <span class="font-label text-label-sm text-primary-container">Ngành Trí tuệ nhân tạo</span>
+      <span class="text-body-sm text-primary-container">CTĐT khóa 2024 · VKU</span>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-surface border-b border-outline px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-navy">Hệ chuyên gia tư vấn đăng ký học phần</h1>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="font-label text-label-lg text-navy">{{ sv.ten }}</span><span class="text-text-secondary">·</span>
+          <span class="text-body-sm text-text-secondary">Định hướng {{ sv.dinh_huong }} ({{ DINH_HUONG[sv.dinh_huong] }})</span><span class="text-text-secondary">·</span>
+          <span class="font-label text-label-md text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs rounded-full tabular-nums">Học kỳ {{ sv.hoc_ky }}</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <label for="sw" class="font-label text-label-md text-text-secondary">Chuyển hồ sơ SV:</label>
+        <select id="sw" onchange="if(this.value)location.href='/chon/'+this.value"
+          class="rounded border border-outline bg-surface text-navy font-label text-label-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-1 focus:ring-primary">
+          {% if sv_key == 'custom' %}<option value="" selected>Hồ sơ tùy chỉnh: {{ sv.ten }}</option>{% endif %}
+          {% for k, s in samples.items() %}<option value="{{ k }}" {{ 'selected' if k == sv_key }}>{{ s.ten }} (HK{{ s.hoc_ky }} · {{ s.dinh_huong }})</option>{% endfor %}
+        </select>
+      </div>
+    </header>
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg page-in">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<dialog id="confirmDlg" class="rounded-md p-0 border border-outline shadow-xl">
+  <form method="dialog" class="p-gutter-lg flex flex-col gap-gutter-md w-[360px]">
+    <h3 class="font-headline text-headline-md text-navy">Xác nhận</h3>
+    <p id="confirmMsg" class="text-body-md"></p>
+    <div class="flex justify-end gap-gutter-sm">
+      <button value="cancel" class="px-gutter-md py-gutter-sm rounded border border-outline font-label text-label-lg">Hủy</button>
+      <button value="ok" id="confirmOk" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">Đồng ý</button>
+    </div>
+  </form>
+</dialog>
+<script>window.FLASHES = {{ get_flashed_messages()|tojson }};</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
